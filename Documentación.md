@@ -156,6 +156,3 @@ _**Resultado:**_
      2  Archivo3-mv.txt
      3  Archivo5-mv.txt
 ```
-
-
-
