@@ -55,6 +55,36 @@ Presione la tecla [Enter] para continuar...
 ```
 
 ### 2. Cambiar Partición Discos
+```bash
+   echo ": Listado de particiones del servidor"
+   echo "---------------------------------------------------------------------------------------"
+   df -h
+   echo "---------------------------------------------------------------------------------------"
+   sudo fdisk -l
+            
+   echo -e "\n----------------------------------------------------------------------------------------"
+   echo " 2: Digite Nombre de Carpeta Ejemplo :[ /DevOps ] "
+   read -p ">> Crear la Carpeta  : " NameDir
+            
+   sudo mkdir -p $NameDir
+   udo chown -R $user:$user $NameDir
+   ls -ltr $NameDir
+   
+   echo -e "\n----------------------------------------------------------------------------------------"
+   echo -e "\n-Paso 4: Agregar Particion al Inicio del servidor en la ultima linea del archivo."
+   echo "Estructura Ejemplo: [ /dev/sda9     $NameDir ext4 defaults 0       0 ]"
+   read -p "Presione la tecla [Enter] para continuar..." readEnterKey
+   
+   sudo nano /etc/fstab
+        read -p "Paso 5: Deseas Reiniciar el servidor (y/n)? " fsta
+            if [[ $fsta =~ ^[Yy]$ ]]
+                then
+                    sudo reboot
+                fi
+
+    echo -e "\n----- Fin del Script -----------------------------------------------------------"
+    read -p "Presione la tecla [Enter] para continuar..." readEnterKey
+```
 
 ### 3. Cambiar IP Servidor
 ```bash
@@ -181,10 +211,4 @@ Presione la tecla [Enter] para continuar...
     ---------------------------------------------------------------------------------------------------
 ----------------------------- Fin del Script --------------------------------------------------------
 Presione la tecla [Enter] para continuar...
-```
-
-### 8. Instalar Docker
-
-```bash
-
 ```
